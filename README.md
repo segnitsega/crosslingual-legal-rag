@@ -24,12 +24,18 @@ reports/         # evaluation tables and figures
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m src.download --help
+
+# Dry-run, then download every row in data/source_inventory.csv
+python -m src.collect_sources --dry-run
+python -m src.collect_sources
+
+# Optional: small HF Am/Om samples for tokenizer stats (not legal index)
+python -m src.fetch_hf_datasets --limit 100
 ```
 
 Collected files land in `data/raw/` with one row per file in `data/sources.csv`.
 
 ## Status
 
-- [ ] Step 1 — Data collection (scrapers, manifest, raw corpus)
+- [x] Step 1 — Data collection (scrapers, manifest, raw corpus)
 - [ ] Step 2+ — Extraction, normalization, retrieval, generation, demo

@@ -42,13 +42,25 @@ DEFAULT_DELAY_SEC = 1.5
 
 
 def allowed(url: str, user_agent: str | None = None) -> bool:
-    """Return True if robots.txt allows fetching *url* (or is unreachable)."""
+    """Return True if robots.txt allows fetching *url* (or is unreachable).
+
+    Uses requests with our User-Agent: urllib's RobotFileParser.read() often gets
+    HTTP 403 from sites that block bare urllib, and a 403 on robots.txt is treated
+    as "disallow everything".
+    """
+    ua = user_agent or UA["User-Agent"]
     parsed = urlparse(url)
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
-    parser = rp.RobotFileParser(robots_url)
+    parser = rp.RobotFileParser()
+    parser.set_url(robots_url)
     try:
-        parser.read()
-        return parser.can_fetch(user_agent or UA["User-Agent"], url)
+        resp = requests.get(robots_url, headers={"User-Agent": ua}, timeout=30)
+        if resp.status_code in (401, 403):
+            return False
+        if resp.status_code >= 400:
+            return True
+        parser.parse(resp.text.splitlines())
+        return parser.can_fetch(ua, url)
     except Exception:
         # Unreachable robots.txt → proceed carefully; note in the report.
         return True
@@ -109,9 +121,18 @@ def download(
     response = requests.get(url, headers=UA, timeout=120)
     response.raise_for_status()
 
-    ext = _extension_from_url(url, response.headers.get("Content-Type"))
+    content_type = (response.headers.get("Content-Type") or "").lower()
+    body = response.content
+    looks_like_pdf = body[:4] == b"%PDF" or urlparse(url).path.lower().endswith(".pdf")
+    if looks_like_pdf and body[:4] != b"%PDF":
+        # Common failure: bot-challenge / login HTML served under a .pdf URL.
+        snippet = body[:80].decode("utf-8", errors="replace").replace("\n", " ")
+        print(f"  !! not a PDF (Content-Type={content_type!r}, start={snippet!r}); skipping")
+        return None
+
+    ext = _extension_from_url(url, content_type)
     path = RAW_DIR / f"{doc_id}{ext}"
-    path.write_bytes(response.content)
+    path.write_bytes(body)
     time.sleep(delay_sec)
 
     row = {
@@ -121,12 +142,12 @@ def download(
         "url": url,
         "method": method,
         "date_accessed": time.strftime("%Y-%m-%d"),
-        "sha256": hashlib.sha256(response.content).hexdigest(),
+        "sha256": hashlib.sha256(body).hexdigest(),
         "licence_note": licence_note,
         "local_path": str(path).replace("\\", "/"),
     }
     _append_manifest(row)
-    print(f"  -> {path} ({len(response.content):,} bytes)")
+    print(f"  -> {path} ({len(body):,} bytes)")
     return row
 
 

@@ -1,0 +1,198 @@
+"""Polite legal-document downloader with robots.txt checks and sources.csv manifest.
+
+Follows Step 1 of the implementation guide: prefer direct PDF download, discover
+PDF links on index pages with BeautifulSoup, and log every file to data/sources.csv.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import os
+import time
+import urllib.robotparser as rp
+from pathlib import Path
+from typing import Iterable
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+
+UA = {
+    "User-Agent": (
+        "NLP-course-legal-rag/1.0 "
+        "(student project; contact: segnitsega6@gmail.com)"
+    )
+}
+MANIFEST = Path("data/sources.csv")
+RAW_DIR = Path("data/raw")
+FIELDS = [
+    "doc_id",
+    "title",
+    "lang",
+    "url",
+    "method",
+    "date_accessed",
+    "sha256",
+    "licence_note",
+    "local_path",
+]
+DEFAULT_DELAY_SEC = 1.5
+
+
+def allowed(url: str, user_agent: str | None = None) -> bool:
+    """Return True if robots.txt allows fetching *url* (or is unreachable)."""
+    parsed = urlparse(url)
+    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+    parser = rp.RobotFileParser(robots_url)
+    try:
+        parser.read()
+        return parser.can_fetch(user_agent or UA["User-Agent"], url)
+    except Exception:
+        # Unreachable robots.txt → proceed carefully; note in the report.
+        return True
+
+
+def _extension_from_url(url: str, content_type: str | None = None) -> str:
+    path_ext = os.path.splitext(urlparse(url).path)[1]
+    if path_ext:
+        return path_ext
+    if content_type and "pdf" in content_type.lower():
+        return ".pdf"
+    if content_type and "html" in content_type.lower():
+        return ".html"
+    return ".bin"
+
+
+def _append_manifest(row: dict) -> None:
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    new_file = not MANIFEST.exists()
+    with MANIFEST.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        if new_file:
+            writer.writeheader()
+        writer.writerow(row)
+
+
+def _existing_doc_ids() -> set[str]:
+    if not MANIFEST.exists():
+        return set()
+    with MANIFEST.open(encoding="utf-8") as f:
+        return {row["doc_id"] for row in csv.DictReader(f)}
+
+
+def download(
+    doc_id: str,
+    title: str,
+    lang: str,
+    url: str,
+    licence_note: str = "official publication / check site terms",
+    method: str = "direct download",
+    delay_sec: float = DEFAULT_DELAY_SEC,
+    force: bool = False,
+) -> dict | None:
+    """Download *url* into data/raw and append a sources.csv row.
+
+    Returns the manifest row on success, or None if skipped / disallowed.
+    """
+    if not force and doc_id in _existing_doc_ids():
+        print(f"skip (already in manifest): {doc_id}")
+        return None
+
+    if not allowed(url):
+        print("robots.txt disallows:", url)
+        return None
+
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"GET {url}")
+    response = requests.get(url, headers=UA, timeout=120)
+    response.raise_for_status()
+
+    ext = _extension_from_url(url, response.headers.get("Content-Type"))
+    path = RAW_DIR / f"{doc_id}{ext}"
+    path.write_bytes(response.content)
+    time.sleep(delay_sec)
+
+    row = {
+        "doc_id": doc_id,
+        "title": title,
+        "lang": lang,
+        "url": url,
+        "method": method,
+        "date_accessed": time.strftime("%Y-%m-%d"),
+        "sha256": hashlib.sha256(response.content).hexdigest(),
+        "licence_note": licence_note,
+        "local_path": str(path).replace("\\", "/"),
+    }
+    _append_manifest(row)
+    print(f"  -> {path} ({len(response.content):,} bytes)")
+    return row
+
+
+def find_pdf_links(index_url: str, delay_sec: float = DEFAULT_DELAY_SEC) -> list[str]:
+    """Discover absolute PDF hrefs on an index / listing page."""
+    if not allowed(index_url):
+        print("robots.txt disallows index:", index_url)
+        return []
+    response = requests.get(index_url, headers=UA, timeout=60)
+    response.raise_for_status()
+    time.sleep(delay_sec)
+    soup = BeautifulSoup(response.text, "lxml")
+    links: list[str] = []
+    for anchor in soup.find_all("a", href=True):
+        href = anchor["href"].strip()
+        if href.lower().endswith(".pdf"):
+            links.append(urljoin(index_url, href))
+    return links
+
+
+def download_many(entries: Iterable[dict], force: bool = False) -> list[dict]:
+    """Download a sequence of dicts with keys matching download() kwargs."""
+    results: list[dict] = []
+    for entry in entries:
+        row = download(force=force, **entry)
+        if row:
+            results.append(row)
+    return results
+
+
+def _cli() -> None:
+    parser = argparse.ArgumentParser(
+        description="Download a legal document into data/raw and log it to sources.csv"
+    )
+    parser.add_argument("--doc-id", required=True)
+    parser.add_argument("--title", required=True)
+    parser.add_argument("--lang", required=True, choices=["am", "om", "en", "mixed"])
+    parser.add_argument("--url", required=True)
+    parser.add_argument(
+        "--licence-note",
+        default="official publication / check site terms",
+    )
+    parser.add_argument("--method", default="direct download")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--find-pdfs",
+        metavar="INDEX_URL",
+        help="Only list PDF links found on INDEX_URL (no download)",
+    )
+    args = parser.parse_args()
+
+    if args.find_pdfs:
+        for link in find_pdf_links(args.find_pdfs):
+            print(link)
+        return
+
+    download(
+        doc_id=args.doc_id,
+        title=args.title,
+        lang=args.lang,
+        url=args.url,
+        licence_note=args.licence_note,
+        method=args.method,
+        force=args.force,
+    )
+
+
+if __name__ == "__main__":
+    _cli()

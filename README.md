@@ -1,1 +1,35 @@
-# Cross-Lingual-RAG
+# Cross-Lingual Legal RAG (Amharic & Afaan Oromoo)
+
+Legal question answering over Ethiopian civil laws and court materials.
+Users ask in **Amharic (Fidel)** or **Afaan Oromoo (Qubee)**; the system retrieves
+relevant articles, generates a grounded answer in the query language, and cites sources.
+
+## Repository layout
+
+```
+data/
+  raw/           # original PDFs/HTML (never edit)
+  extracted/     # page-level text per document
+  processed/     # corpus.jsonl, training pairs
+  gold/          # human-verified evaluation questions
+  sources.csv    # download manifest (url, sha256, licence, …)
+src/             # collection, cleaning, retrieval, RAG, API, UI
+models/          # fine-tuned embedder, LoRA adapters, custom BPE
+runs/            # TensorBoard / training logs
+reports/         # evaluation tables and figures
+```
+
+## Quick start (Step 1 — data collection)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m src.download --help
+```
+
+Collected files land in `data/raw/` with one row per file in `data/sources.csv`.
+
+## Status
+
+- [ ] Step 1 — Data collection (scrapers, manifest, raw corpus)
+- [ ] Step 2+ — Extraction, normalization, retrieval, generation, demo

@@ -1,0 +1,9 @@
+# Step 1 — data collection
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+pandas>=2.0.0
+tqdm>=4.66.0
+datasets>=2.18.0
+
+# Later steps (pinned when used): torch, transformers, chromadb, langchain, …

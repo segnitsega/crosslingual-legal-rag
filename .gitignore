@@ -1,2 +1,28 @@
 files.zip
 NLP_Group_Project_Assignments.docx
+project_docs/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Large runtime artifacts (regenerate with scripts)
+runs/
+models/embedder-ft/
+models/llama3-legal-lora/
+*.bin
+*.pt
+*.safetensors

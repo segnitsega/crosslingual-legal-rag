@@ -1,4 +1,4 @@
-"""Fetch and parse HTML pages, including multilingual legal text and PDF links."""
+"""Fetch and parse HTML pages, including multilingual legal text and PDF links"""
 
 from __future__ import annotations
 

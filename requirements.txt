@@ -6,4 +6,13 @@ pandas>=2.0.0
 tqdm>=4.66.0
 datasets>=2.18.0
 
-# Later steps (pinned when used): torch, transformers, chromadb, langchain, …
+# Steps 2–4 — extraction / corpus
+pdfplumber>=0.11.0
+
+# Step 5 — tokenization study + custom BPE
+tokenizers>=0.19.0
+transformers>=4.40.0
+sentencepiece>=0.2.0
+
+# Optional OCR fallback (Step 2): pdf2image pytesseract + system tesseract-ocr-amh
+# Later GPU steps: torch chromadb langchain peft bitsandbytes …

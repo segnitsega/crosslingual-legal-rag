@@ -26,3 +26,6 @@ models/llama3-legal-lora/
 *.bin
 *.pt
 *.safetensors
+
+# local tooling
+.tools/

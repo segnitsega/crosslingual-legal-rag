@@ -8,8 +8,12 @@ import csv
 import json
 from pathlib import Path
 
-from src.chunker import chunk_decision, chunk_law, dedupe
-from src.extract import strip_repeated_lines
+try:
+    from .chunker import chunk_decision, chunk_law, dedupe
+    from .extract import strip_repeated_lines
+except ImportError:
+    from chunker import chunk_decision, chunk_law, dedupe
+    from extract import strip_repeated_lines
 
 # Docs without article markers → paragraph/decision chunking
 DECISION_STYLE = {

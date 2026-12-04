@@ -9,14 +9,20 @@ import os
 from collections import Counter
 from pathlib import Path
 
-import pdfplumber
-
-from src.normalize import ethiopic_ratio
+try:
+    from .normalize import ethiopic_ratio
+except ImportError:
+    from normalize import ethiopic_ratio
 
 EXTRACTED_DIR = Path("data/extracted")
 
 
 def extract_pdf_text(path: str | Path) -> list[tuple[int, str]]:
+    try:
+        import pdfplumber
+    except ImportError as exc:
+        raise RuntimeError("pdfplumber is required for PDF extraction") from exc
+
     pages: list[tuple[int, str]] = []
     with pdfplumber.open(path) as pdf:
         for i, page in enumerate(pdf.pages, 1):

@@ -24,14 +24,56 @@ def extract_pdf_text(path: str | Path) -> list[tuple[int, str]]:
     return pages
 
 
-def ocr_pdf(path: str | Path, lang: str = "amh", dpi: int = 300) -> list[tuple[int, str]]:
+def _configure_local_tesseract() -> None:
+    """Prefer project-local tesseract + tessdata when system packages are missing."""
+    import os
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    tess_bin = root / ".tools" / "tesseract" / "bin" / "tesseract"
+    tess_lib = root / ".tools" / "tesseract" / "lib"
+    tessdata = root / ".tools" / "tessdata"
+    if tess_bin.exists():
+        os.environ["PATH"] = f"{tess_bin.parent}:{os.environ.get('PATH', '')}"
+        if tess_lib.exists():
+            os.environ["LD_LIBRARY_PATH"] = (
+                f"{tess_lib}:{os.environ.get('LD_LIBRARY_PATH', '')}"
+            )
+    if tessdata.exists():
+        os.environ["TESSDATA_PREFIX"] = str(tessdata)
+    try:
+        import pytesseract
+
+        if tess_bin.exists():
+            pytesseract.pytesseract.tesseract_cmd = str(tess_bin)
+    except Exception:
+        pass
+
+
+def ocr_pdf(
+    path: str | Path,
+    lang: str = "amh",
+    dpi: int = 200,
+    first_page: int | None = None,
+    last_page: int | None = None,
+) -> list[tuple[int, str]]:
     """OCR fallback for scanned / legacy-font PDFs (requires poppler + tesseract)."""
     from pdf2image import convert_from_path
     import pytesseract
 
+    _configure_local_tesseract()
+    kwargs = {"dpi": dpi}
+    if first_page is not None:
+        kwargs["first_page"] = first_page
+    if last_page is not None:
+        kwargs["last_page"] = last_page
+    images = convert_from_path(str(path), **kwargs)
+    start = first_page or 1
     out: list[tuple[int, str]] = []
-    for i, img in enumerate(convert_from_path(str(path), dpi=dpi), 1):
-        out.append((i, pytesseract.image_to_string(img, lang=lang)))
+    for offset, img in enumerate(images):
+        page_no = start + offset
+        print(f"  OCR page {page_no}…", flush=True)
+        out.append((page_no, pytesseract.image_to_string(img, lang=lang)))
     return out
 
 

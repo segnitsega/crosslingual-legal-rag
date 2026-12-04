@@ -7,8 +7,74 @@ import re
 
 from src.normalize import normalize
 
+# Ethiopic digits / tens / hundreds as produced by Amharic OCR
+_ETH_ONES = {
+    "፩": 1,
+    "፪": 2,
+    "፫": 3,
+    "፬": 4,
+    "፭": 5,
+    "፮": 6,
+    "፯": 7,
+    "፰": 8,
+    "፱": 9,
+}
+_ETH_TENS = {
+    "፲": 10,
+    "፳": 20,
+    "፴": 30,
+    "፵": 40,
+    "፶": 50,
+    "፷": 60,
+    "፸": 70,
+    "፹": 80,
+    "፺": 90,
+}
+_ETH_HUND = "፻"
+_ETH_THOU = "፼"
+
+
+def ethiopic_numeral_to_int(token: str) -> int | None:
+    """Convert a simple Ethiopic numeral token (e.g. ፳፪, ፻፲፭) to int."""
+    token = token.strip()
+    if not token:
+        return None
+    # Only treat ASCII 0-9 as Western digits (Ethiopic digits also .isdigit()).
+    if re.fullmatch(r"[0-9]+", token):
+        return int(token)
+    total = 0
+    i = 0
+    n = len(token)
+    while i < n:
+        ch = token[i]
+        if ch == _ETH_THOU:
+            total = (total or 1) * 1000
+            i += 1
+            continue
+        if ch == _ETH_HUND:
+            total = (total or 1) * 100
+            i += 1
+            continue
+        if ch in _ETH_TENS:
+            total += _ETH_TENS[ch]
+            i += 1
+            if i < n and token[i] in _ETH_ONES:
+                total += _ETH_ONES[token[i]]
+                i += 1
+            continue
+        if ch in _ETH_ONES:
+            total += _ETH_ONES[ch]
+            i += 1
+            continue
+        return None
+    return total or None
+
+
 # After aggressive normalisation አንቀጽ/አንቀፅ both become አንቀጽ
-ART_AM = re.compile(r"^\s*አንቀጽ\s*(\d+)\s*[\.፡:።\-–]?\s*(.*)$")
+# Accept Arabic digits or Ethiopic numerals from OCR.
+ART_AM = re.compile(
+    r"^\s*አንቀጽ\s*([0-9]+|[፩-፼]+)\s*[\.፡:።\-–]?\s*(.*)$"
+)
 ART_OM = re.compile(r"^\s*keewwata\s+(\d+)\s*[\.:\-–]?\s*(.*)$", re.I)
 HEAD_AM = re.compile(
     r"^\s*(መጽሐፍ|መጽሀፍ|ክፍል|ምእራፍ|ምዕራፍ|ርዕስ|ንዑስ ክፍል)\s+\S+"
@@ -70,7 +136,10 @@ def chunk_law(
         probe = normalize(line, lang)
         if m := art_re.match(probe):
             flush()
-            cur = dict(art=m.group(1), section=section, lines=[line.strip()])
+            art_tok = m.group(1)
+            art_num = ethiopic_numeral_to_int(art_tok)
+            art = str(art_num) if art_num is not None else art_tok
+            cur = dict(art=art, section=section, lines=[line.strip()])
         elif head_re.match(probe):
             flush()
             section = line.strip()

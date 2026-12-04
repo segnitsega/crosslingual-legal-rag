@@ -4,55 +4,48 @@
     "pages": 742,
     "chars": 1490863,
     "ethiopic_ratio": 0.0,
-    "status": "legacy_font_needs_ocr",
-    "sample": "719 \"\"Ai II IfIJi fh./'-f\"It.f I 1.,.0' I ~'IP':'\" I OD'}\"1 P'T I fii:Tdt I -fitfW: I ,'h\"l II ., fDoAi II lt11.J11 ooX\"dtii: II 'IX\" tift I flSJJ\"f 81 lt1+X\" I"
+    "status": "legacy_font_needs_ocr"
   },
   {
     "doc_id": "civil_procedure_am",
     "pages": 280,
     "chars": 474995,
     "ethiopic_ratio": 0.0,
-    "status": "legacy_font_needs_ocr",
-    "sample": "'If~ \", II 246 fA/,.,.I;'1 ,.,.\", =)1P'+ 1~1\"P'-1:...!.. f~\"\"'\" r ofIdt.C r P') 1 P'C1+ 1ift... II \", (1)0 1 I 1A-1 - ,. . . .. .. e,. .... ~ 1:' II Ii .. .\"..."
+    "status": "legacy_font_needs_ocr"
   },
   {
     "doc_id": "criminal_procedure_am",
     "pages": 128,
-    "chars": 227708,
-    "ethiopic_ratio": 0.0,
-    "status": "legacy_font_needs_ocr",
-    "sample": "., \",. Al '= f1\\.:,.,.1;1I I . DD1.,P':\" J 'J\"'''' ~\"P':\" f , fdJ\")~I\\'Jf I -.}o1 I ill., I P'~ I p'co:\" . -\"1.-~1 I \"''J+1t . P ~1'C . ill.,. 'fA\" . 1iI fI'lLK"
+    "chars": 147295,
+    "ethiopic_ratio": 1.0,
+    "status": "ok_ocr_amharic"
   },
   {
     "doc_id": "family_code_am",
     "pages": 99,
-    "chars": 141015,
-    "ethiopic_ratio": 0.0,
-    "status": "legacy_font_needs_ocr",
-    "sample": "95 f.,. 7171/ ~ \\ ffL., ih.., j~ 1W. 0IJ~65}. : Ii f\"'?I?I/\\~ f,t., u.., 1\\tp~ . 'rllt-ft. 1\\1~ , it/\\;J\"':F 1\\,(.\" (J9\" hl':A ?i, tn~\"\" C .' h~A ~. :J'IEI: /\\O"
+    "chars": 78268,
+    "ethiopic_ratio": 1.0,
+    "status": "ok_ocr_amharic"
   },
   {
     "doc_id": "fdre_criminal_om",
     "pages": 313,
     "chars": 706897,
     "ethiopic_ratio": 0.0,
-    "status": "ok_unicode",
-    "sample": "Seera Yakkaa Mootummaa Federaalaawaa Demokiraatawaa Rippaabiliikaa Itoophiyaa Kutaa Guddaa Jalqabaa Kutaa Waliigalaa Kitaaba Tokkoffaa Yakkootaa fi Raawwataa Ya"
+    "status": "ok_unicode"
   },
   {
     "doc_id": "oromia_law_journal_om",
     "pages": 160,
     "chars": 339610,
     "ethiopic_ratio": 0.0,
-    "status": "ok_unicode",
-    "sample": "Joornaalii Seeraa Oromiyaa [Jiil.5, Lak.1, 2008] Oromia Law Journal [Vol.5,No.1,2016] 1 JOORNAALII SEERAA OROMIYAA OROMIA LAW JOURNAL Boordii Qophii Preparatory"
+    "status": "ok_unicode"
   },
   {
     "doc_id": "seera_yakkaa_om",
     "pages": 207,
     "chars": 438231,
     "ethiopic_ratio": 0.002,
-    "status": "ok_unicode",
-    "sample": "Moojulii Sagantaa Leenjii Hojiin Duraaf Qophaahe Seera Yakkaa fi Hojiirra Oolmaa Isaa Qopheessitoonni:- 1. Geetuu Gaddafaa Oljirraa 2. Kabbabaw Birhaanu Gulaalt"
+    "status": "ok_unicode"
   }
 ]

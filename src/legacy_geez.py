@@ -109,7 +109,10 @@ def convert_legacy(text: str, map_name: str = "PowerGeez") -> str:
 
 def best_convert(text: str) -> tuple[str, str, float]:
     """Try available maps; return (converted, map_name, ethiopic_ratio)."""
-    from src.normalize import ethiopic_ratio
+    try:
+        from .normalize import ethiopic_ratio
+    except ImportError:
+        from normalize import ethiopic_ratio
 
     best = ("", "", -1.0)
     for name in ("PowerGeez", "VisualGeez", "VisualGeez2000"):

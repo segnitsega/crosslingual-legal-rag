@@ -5,7 +5,10 @@ from __future__ import annotations
 import hashlib
 import re
 
-from src.normalize import normalize
+try:
+    from .normalize import normalize
+except ImportError:
+    from normalize import normalize
 
 # Ethiopic digits / tens / hundreds as produced by Amharic OCR
 _ETH_ONES = {

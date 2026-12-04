@@ -13,7 +13,10 @@ import argparse
 import csv
 from pathlib import Path
 
-from src.download import download
+try:
+    from .download import download
+except ImportError:
+    from download import download
 
 INVENTORY = Path("data/source_inventory.csv")
 

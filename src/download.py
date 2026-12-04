@@ -17,7 +17,6 @@ from typing import Iterable
 from urllib.parse import urljoin, urlparse
 
 import requests
-from bs4 import BeautifulSoup
 
 UA = {
     "User-Agent": (
@@ -152,6 +151,11 @@ def download(
 
 
 def find_pdf_links(index_url: str, delay_sec: float = DEFAULT_DELAY_SEC) -> list[str]:
+    try:
+        from bs4 import BeautifulSoup
+    except ImportError as exc:
+        raise RuntimeError("beautifulsoup4 is required for HTML link discovery") from exc
+
     """Discover absolute PDF hrefs on an index / listing page."""
     if not allowed(index_url):
         print("robots.txt disallows index:", index_url)

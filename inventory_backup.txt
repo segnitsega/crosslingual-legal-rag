@@ -1,0 +1,50 @@
+doc_id,title,lang,url,licence_note,method,priority,notes
+civil_code_am,ፍትሐ ብሔር ሕግ / Civil Code of Ethiopia (Proc. 165/1960),am,https://www.alehig.com/wp-content/uploads/2024/09/Civil-Code-Amharic.pdf,republication of official Negarit Gazeta text — verify site terms,direct download,1,Core Amharic civil corpus (~3367 articles)
+civil_procedure_am,የፍትሐ ብሔር ሥነ ሥርዓት ሕግ / Civil Procedure Code (1965),am,https://www.alehig.com/wp-content/uploads/2024/09/Civill-Proceduer-Code-amharic.pdf,republication of official code — verify site terms,direct download,1,Civil procedure companion to Civil Code
+family_code_am,የተሻሻለ የቤተሰብ ሕግ / Revised Family Code (Proc. 213/2000),am,https://www.alehig.com/wp-content/uploads/2024/09/family-code-Amharic.pdf,republication of official proclamation — verify site terms,direct download,1,Family law (civil)
+constitution_am,የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ ሕገ መንግሥት አዋጅ ቁ. 1/1987,am,https://justice.gov.et/wp-content/uploads/2025/02/%E1%8A%A0%E1%8B%8B%E1%8C%85-%E1%89%81%E1%8C%A5%E1%88%AD-1-1987.pdf,official Ministry of Justice publication,direct download,1,MoJ CDN often returns bot-challenge HTML — verify PDF bytes before indexing; try FSC Digital Law Library mirror if needed
+criminal_procedure_am,የወንጀል ሥነ ሥርዓት ሕግ / Criminal Procedure Code (Amharic),am,https://www.alehig.com/wp-content/uploads/2024/09/Criminal-Procedure-Code-Amharic.pdf,republication of official code — verify site terms,direct download,2,Court-procedure companion (Amharic)
+fdre_criminal_om,Seera Yakkaa FDRE / FDRE Criminal Code (Afaan Oromoo),om,https://sco.gov.et/wp-content/uploads/2024/08/FDRE-Criminal-Code-Afan-Oromo.pdf,Oromia Supreme Court hosted official/legal text — verify site terms,direct download,1,Oromo-language federal criminal code
+seera_yakkaa_om,Seera Yakkaa fi Hojjiirraa Oolmaa isaa (Afaan Oromoo),om,https://sco.gov.et/wp-content/uploads/2024/08/Seera-Yakkaa-fi-Hojjiirraa-Oolmaa-isaa.pdf,Oromia Supreme Court hosted legal text — verify site terms,direct download,2,Oromo criminal / enforcement materials
+oromia_law_journal_om,Joornaalii Seeraa Oromiyaa Vol.5 No.1 (2016),om,https://journals.ilqso.gov.et/wp-content/uploads/2024/01/Joornalii-Seeraa-Oromiyaa-Jiil.-5Lak.1.pdf,Oromia Law Journal (ILQSO) open publication,direct download,2,Afaan Oromoo legal scholarship / regional law context
+
+
+
+am_urls.txt: adds Ministry of Justice sources covering water, cybersecurity, investment, AI, energy, education, and proclamations.
+om_urls.txt: adds Afaan Oromoo legal-journal archives, categories, and issue pages.
+
+
+https://justice.gov.et/en/law-hierarchy-type/proclamation/
+https://justice.gov.et/am/directives/inland-water-transport-safety-and-control-directive/
+https://justice.gov.et/am/directives/የኤሌክትሮኒክ-ፊርማ-አፈፃፀም-መመሪያ-ቁ/
+https://justice.gov.et/am/directives/ፀረ-አበረታች-ቅመሞች-መመሪያ-ቁጥር-1158-2019directive-no-11/
+https://justice.gov.et/am/law-hierarchy-type/proclamation/
+https://justice.gov.et/am/law/council-of-ministers-regulation-to-provide-for-fees-payable-for-various-services-provided-by-the-ethiopian-water-technology-institute/
+https://justice.gov.et/am/law/regulation-issued-to-amend-the-council-of-ministers-regulation-to-enforce-the-proclamation-for-the-re-establishment-of-the-information-network-security-agency/
+https://justice.gov.et/am/law/for-investment-providing-tax-and-customs-incentive-council-of-ministers-regulation/
+https://justice.gov.et/am/law/regulation-no-588-2026-council-of-ministers-regulation-to-establish-the-medemer-university-of-artificial-intelligence/
+https://justice.gov.et/am/law/a-regulation-issued-to-provide-the-definition-of-the-organization-powers-and-duties-of-petroleum-and-energy-authority-amendment-council-of-ministers-regulation/
+https://justice.gov.et/am/law/council-of-ministers-regulation-to-provide-for-the-determination-of-service-fees-for-services-provided-by-the-education-assessment-and-examinations-service/
+
+
+https://journals.ilqso.gov.et/books/vol-5no-1/
+https://journals.ilqso.gov.et/books/vol-4no-1/
+https://journals.ilqso.gov.et/books/vol-3no-1/
+https://journals.ilqso.gov.et/oro/
+https://journals.ilqso.gov.et/oro/books/
+https://journals.ilqso.gov.et/oro/book-category/back-issues/
+https://journals.ilqso.gov.et/oro/book-category/current-issues/
+https://journals.ilqso.gov.et/oro/book-category/special-issues/
+https://journals.ilqso.gov.et/oro/books/vol-1no-1/
+https://journals.ilqso.gov.et/oro/books/vol-2no-1/
+https://journals.ilqso.gov.et/oro/books/vol-10no-1/
+
+
+Scraped: 33 new PDF links
+Downloaded: 34 PDFs
+Manifest inventory: 42 sources
+Extracted: 42 PDF files
+Processed corpus: 2,323 chunks in corpus.jsonl
+HF samples: 100 Amharic and 100 Oromo
+Custom BPE model: bpe_legal.json
+Fertility report: tokenizer_fertility.json

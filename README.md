@@ -125,34 +125,38 @@ After the latest complete run:
 
 | Dataset or artifact | Amount |
 |---|---:|
-| Source inventory rows | 41 |
-| Download manifest rows | 41 |
-| Downloaded PDF files | 41 |
-| Extracted JSONL documents | 41 |
-| Final legal corpus chunks | 2,323 |
-| Corpus size | 5.71 MB |
-| BPE training records | 2,323 |
-| BPE training text size | 2.45 MB |
+| Source inventory entries | 151 |
+| Verified download manifest rows | 150 |
+| Downloaded PDF files | 150 |
+| Extracted JSONL documents | 150 |
+| Final legal corpus chunks | 4,019 |
+| Amharic corpus chunks | 1,251 |
+| Afaan Oromoo corpus chunks | 2,768 |
+| Corpus size | 11.84 MB |
+| BPE training records | 4,019 |
+| BPE training text size | 5.14 MB |
 | Custom BPE vocabulary | 16,000 tokens |
 | Amharic benchmark samples | 100 |
 | Afaan Oromoo benchmark samples | 100 |
 
-The latest run added 657 corpus chunks compared with the previous snapshot:
-the corpus grew from 1,666 to 2,323 chunks. It also added 34 PDF sources,
-bringing the raw PDF and extracted-document counts from 7 to 41. The
-Amharic and Afaan Oromoo benchmark sample counts remained at 100 each.
+One inventory candidate did not return a valid PDF; the other 150 sources
+were downloaded and extracted. Compared with the previous run, the dataset
+added 109 PDFs and 1,696 corpus chunks, growing from 41 PDFs and 2,323 chunks
+to 150 PDFs and 4,019 chunks (about 73% more chunks). The Amharic and Afaan
+Oromoo benchmark sample counts remained at 100 each.
 
 ### Tokenizer results
 
 | Language | Custom legal BPE fertility | XLM-R fertility |
 |---|---:|---:|
-| Amharic | 1.363 | 2.068 |
-| Afaan Oromoo | 1.467 | 2.367 |
+| Amharic | 1.422 | 2.159 |
+| Afaan Oromoo | 1.463 | 2.141 |
 
 Fertility is the average number of subword tokens produced per word or
 sample unit; lower values indicate more compact tokenization. The custom
 legal BPE model therefore produced fewer tokens than XLM-R in both
-languages in this evaluation.
+languages in this evaluation. These values were measured on a 1,000-chunk
+sample of the current corpus.
 
 ## Commands
 

@@ -1,8 +1,9 @@
 """Polite legal-document downloader with robots.txt checks and sources.csv manifest.
-ertrtyyu
+
 Follows Step 1 of the implementation guide: prefer direct PDF download, discover
 PDF links on index pages with BeautifulSoup, and log every file to data/sources.csv.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -91,7 +92,7 @@ def _existing_doc_ids() -> set[str]:
     with MANIFEST.open(encoding="utf-8") as f:
         return {row["doc_id"] for row in csv.DictReader(f)}
 
-/*download definition function*/
+
 def download(
     doc_id: str,
     title: str,

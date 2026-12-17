@@ -366,6 +366,6 @@ python -m src.extract --doc-id civil_code_am
 - [x] Step 3 — Chunking and corpus construction
 - [x] Step 4 — Custom BPE training and fertility comparison
 - [x] Step 5 — Embedding model and vector index
-- [ ] Optional — XLM-R masked-language-model adaptation
 - [x] Step 6 — Retrieval engine and evaluation tooling implemented; gold questions and measured retrieval metrics pending
-- [x] Step 7 — Local API and Gradio demo implemented; configured LLM and public hosting pending
+- [x] Step 7 — Local API and Gradio demo
+- [ ] Step 8 — Configure an LLM for generated answers

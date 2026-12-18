@@ -21,8 +21,10 @@ __pycache__/
 
 # Large runtime artifacts (regenerate with scripts)
 runs/
+data/index/
 models/embedder-ft/
 models/llama3-legal-lora/
+models/mlm-legal-xlm-roberta/
 *.bin
 *.pt
 *.safetensors

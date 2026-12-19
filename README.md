@@ -39,3 +39,5 @@ Collected files land in `data/raw/` with one row per file in `data/sources.csv`.
 
 - [x] Step 1 — Data collection (scrapers, manifest, raw corpus)
 - [ ] Step 2+ — Extraction, normalization, retrieval, generation, demo
+
+done.

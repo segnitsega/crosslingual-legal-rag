@@ -1,8 +1,4 @@
-"""Polite legal-document downloader with robots.txt checks and sources.csv manifest.
 
-Follows Step 1 of the implementation guide: prefer direct PDF download, discover
-PDF links on index pages with BeautifulSoup, and log every file to data/sources.csv.
-"""
 
 from __future__ import annotations
 
